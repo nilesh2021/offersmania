@@ -5,6 +5,7 @@ import DatingHero from "@/components/dating/DatingHero";
 import OfferRankCard from "@/components/dating/OfferRankCard";
 import Container from "@/components/ui/Container";
 import type { DatingOffer } from "@/data/datingOffers";
+import type { SiteImage } from "@/lib/images";
 
 type GuideLink = {
   href: string;
@@ -22,6 +23,7 @@ type Props = {
   primaryExternalHref?: string;
   guides?: GuideLink[];
   faqId?: string;
+  heroImage?: SiteImage;
 };
 
 export default function DatingPageLayout({
@@ -35,6 +37,7 @@ export default function DatingPageLayout({
   primaryExternalHref,
   guides,
   faqId,
+  heroImage,
 }: Props) {
   const featured = offers[0];
   const primaryHref = primaryExternalHref ?? `/go/${primarySlug ?? featured?.slug}`;
@@ -51,6 +54,7 @@ export default function DatingPageLayout({
           external: Boolean(primaryExternalHref),
         }}
         secondary={{ href: "#rankings", label: "See rankings" }}
+        image={heroImage}
       />
 
       {intro && (

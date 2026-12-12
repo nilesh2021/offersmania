@@ -1,121 +1,89 @@
 import Link from "next/link";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
 import Logo from "@/components/brand/Logo";
+import { COUNTRIES } from "@/data/countries";
 import Container from "@/components/ui/Container";
 
-const columns = [
-  {
-    title: "Categories",
-    links: [
-      { href: "/ai", label: "AI Tools" },
-      { href: "/software", label: "Software" },
-      { href: "/blog", label: "Guides" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { href: "/privacy-policy", label: "Privacy" },
-      { href: "/terms", label: "Terms" },
-      { href: "/disclaimer", label: "Disclaimer" },
-    ],
-  },
+const guideLinks = [
+  { href: "/casual-dating-sites", label: "Casual dating sites" },
+  { href: "/local-dating-sites", label: "Local dating sites" },
+  { href: "/mature-dating-sites", label: "Mature dating sites" },
+  { href: "/senior-dating-sites", label: "Senior dating sites" },
+  { href: "/tinder-alternatives", label: "Tinder alternatives" },
+  { href: "/gaybloom", label: "LGBTQ+ dating for men" },
 ];
 
-const social = [
-  { href: "#", label: "X", icon: FaXTwitter },
-  { href: "#", label: "Facebook", icon: FaFacebookF },
-  { href: "#", label: "Instagram", icon: FaInstagram },
-  { href: "#", label: "LinkedIn", icon: FaLinkedinIn },
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/disclaimer", label: "Disclaimer" },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-line bg-[var(--footer-bg)] text-[var(--footer-muted)] dark:bg-ink dark:text-muted">
-      <Container className="py-10">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-            <div className="sm:col-span-2 lg:col-span-1">
-              <Logo variant="onDark" className="dark:[&_span:last-child]:!text-fg" />
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--footer-muted)] dark:text-muted">
-                Independent comparisons of AI tools and software.
-              </p>
-            </div>
-
-            {columns.map((column) => (
-              <div key={column.title}>
-                <h4 className="font-display text-sm font-semibold text-[var(--footer-fg)] dark:text-fg">
-                  {column.title}
-                </h4>
-                <ul className="mt-3 space-y-2">
-                  {column.links.map((link) => (
-                    <li key={link.href + link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--footer-muted)] transition hover:text-[var(--footer-fg)] dark:text-muted dark:hover:text-fg"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+    <footer className="relative z-10 border-t border-white/10 bg-black/40 text-slate-400 backdrop-blur-md">
+      <Container className="py-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+          <div className="lg:col-span-2">
+            <Logo variant="onDark" />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed">
+              Independent comparisons of adult dating sites for discreet 18+ chat and casual connections — ranked by country and intent.
+            </p>
+            <p className="mt-4 inline-flex rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f3c9a8]">
+              18+ only · Adults only
+            </p>
           </div>
-
-          <div className="flex items-center gap-3 lg:pt-1">
-            {social.map(({ href, label, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--footer-fg)] transition hover:bg-white/10 dark:text-muted dark:hover:bg-[var(--card-hover)] dark:hover:text-fg"
-              >
-                <Icon className="h-4 w-4" aria-hidden />
-              </a>
-            ))}
+          <nav aria-label="Countries">
+            <h3 className="font-display text-sm font-semibold text-white">By country</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              {COUNTRIES.map((country) => (
+                <li key={country.code}>
+                  <Link href={country.path} className="transition hover:text-white">
+                    Dating sites in {country.name.replace(/^the /, "")}
+                  </Link>
+                </li>
+              ))}
+              <li><Link href="/" className="transition hover:text-white">Worldwide rankings</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Dating guides">
+            <h3 className="font-display text-sm font-semibold text-white">Dating guides</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              {guideLinks.map((link) => (
+                <li key={link.href}><Link href={link.href} className="transition hover:text-white">{link.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <nav aria-label="Company">
+              <h3 className="font-display text-sm font-semibold text-white">Company</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {companyLinks.map((link) => (
+                  <li key={link.href}><Link href={link.href} className="transition hover:text-white">{link.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Legal" className="mt-6">
+              <h3 className="font-display text-sm font-semibold text-white">Legal</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                {legalLinks.map((link) => (
+                  <li key={link.href}><Link href={link.href} className="transition hover:text-white">{link.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </Container>
-
-      <div className="footer-deep border-t border-black/10 dark:border-line dark:bg-ink">
-        <Container className="flex flex-col gap-3 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[var(--footer-muted)] dark:text-muted">
-            © {year} OffersMania. All rights reserved.
-          </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link
-              href="/privacy-policy"
-              className="text-[var(--footer-muted)] transition hover:text-[var(--footer-fg)] dark:hover:text-fg"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-[var(--footer-muted)] transition hover:text-[var(--footer-fg)] dark:hover:text-fg"
-            >
-              Terms
-            </Link>
-            <Link
-              href="/disclaimer"
-              className="text-[var(--footer-muted)] transition hover:text-[var(--footer-fg)] dark:hover:text-fg"
-            >
-              Disclaimer
-            </Link>
-          </div>
-          <p className="text-[var(--footer-muted)] dark:text-muted sm:text-right">
-            Some links are affiliate partnerships.
-          </p>
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} OffersMania. All rights reserved. 18+ only.</p>
+          <p className="sm:text-right">Some links are affiliate partnerships. We may earn a commission at no extra cost to you. Photos from Unsplash.</p>
         </Container>
       </div>
     </footer>

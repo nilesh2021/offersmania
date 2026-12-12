@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+
+import { HERO_IMAGES, type SiteImage } from "@/lib/images";
 
 type Cta = {
   href: string;
@@ -12,24 +15,42 @@ type Props = {
   subtitle: string;
   primary: Cta;
   secondary?: Cta;
+  /** Three portrait photos for the hero stack. Defaults to the site hero trio. */
+  images?: [SiteImage, SiteImage, SiteImage];
+  /** Single wide photo (used on country pages). Takes precedence over the stack. */
+  image?: SiteImage;
 };
 
-function SilhouetteStack() {
+function PhotoStack({ images }: { images: [SiteImage, SiteImage, SiteImage] }) {
+  const [left, center, right] = images;
+  const card =
+    "relative overflow-hidden rounded-3xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)]";
   return (
-    <div className="relative mx-auto mt-8 h-48 w-full max-w-sm sm:mt-10 sm:h-56" aria-hidden>
-      <div className="absolute left-[8%] top-6 h-52 w-36 -rotate-6 overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-rose-300/30 via-rose-900/40 to-[#1a0c14] shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:h-60 sm:w-40">
-        <div className="absolute inset-x-6 top-8 h-16 rounded-full bg-rose-200/25 blur-md" />
-        <div className="absolute inset-x-8 top-20 h-28 rounded-[40%] bg-rose-100/20" />
+    <div className="relative mx-auto mt-8 flex max-w-lg items-end justify-center gap-3 sm:mt-10 sm:gap-4" role="img" aria-label={center.alt}>
+      <div className={`${card} hidden h-56 w-36 -rotate-6 sm:block sm:h-64 sm:w-44`} aria-hidden>
+        <Image src={left.src} alt="" fill sizes="176px" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
       </div>
-      <div className="absolute right-[8%] top-4 h-52 w-36 rotate-6 overflow-hidden rounded-3xl border border-amber-200/20 bg-gradient-to-b from-amber-200/25 via-fuchsia-900/35 to-[#1a0c14] shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:h-60 sm:w-40">
-        <div className="absolute inset-x-6 top-10 h-14 rounded-full bg-amber-100/25 blur-md" />
-        <div className="absolute inset-x-7 top-24 h-28 rounded-[42%] bg-fuchsia-100/15" />
+      <div className={`${card} z-10 h-60 w-44 sm:h-72 sm:w-52`}>
+        <Image src={center.src} alt="" fill priority sizes="208px" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+          Real members · 18+
+        </span>
       </div>
-      <div className="absolute left-1/2 top-0 h-56 w-40 -translate-x-1/2 overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-pink-200/35 via-rose-800/45 to-[#12060c] shadow-[0_24px_60px_rgba(190,24,93,0.35)] sm:h-64 sm:w-44">
-        <div className="absolute inset-x-8 top-7 h-16 rounded-full bg-white/20 blur-sm" />
-        <div className="absolute inset-x-6 top-[4.5rem] h-32 rounded-[46%] bg-gradient-to-b from-rose-100/30 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
+      <div className={`${card} hidden h-56 w-36 rotate-6 sm:block sm:h-64 sm:w-44`} aria-hidden>
+        <Image src={right.src} alt="" fill sizes="176px" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
       </div>
+    </div>
+  );
+}
+
+function WidePhoto({ image }: { image: SiteImage }) {
+  return (
+    <div className="relative mx-auto mt-8 aspect-[16/8] w-full max-w-3xl overflow-hidden rounded-3xl border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:mt-10">
+      <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
     </div>
   );
 }
@@ -40,6 +61,8 @@ export default function DatingHero({
   subtitle,
   primary,
   secondary,
+  images = HERO_IMAGES,
+  image,
 }: Props) {
   const primaryClass =
     "stay-white inline-flex items-center justify-center rounded-full bg-[#d4af37] px-8 py-4 text-sm font-semibold tracking-tight text-[#1a1204] shadow-[0_10px_30px_rgba(212,175,55,0.35)] transition hover:scale-[1.03] hover:bg-[#e4c45a]";
@@ -76,11 +99,7 @@ export default function DatingHero({
               {primary.label}
             </a>
           ) : (
-            <Link
-              href={primary.href}
-              rel="nofollow sponsored"
-              className={`${primaryClass} px-6 py-3`}
-            >
+            <Link href={primary.href} rel="nofollow sponsored" className={`${primaryClass} px-6 py-3`}>
               {primary.label}
             </Link>
           )}
@@ -96,7 +115,7 @@ export default function DatingHero({
             ))}
         </div>
 
-        <SilhouetteStack />
+        {image ? <WidePhoto image={image} /> : <PhotoStack images={images} />}
       </div>
     </section>
   );

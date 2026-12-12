@@ -23,43 +23,30 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "OffersMania — Compare AI Tools & Software",
+    default: "Best Adult Dating Sites (2026) | OffersMania",
     template: "%s | OffersMania",
   },
   description:
-    "Compare AI tools, software, and online offers. Independent reviews, side-by-side rankings, and buying guides updated for 2026.",
-  robots: {
-    index: true,
-    follow: true,
-  },
+    "Compare the best adult dating sites by country for discreet 18+ connections, casual chat, and chemistry. Free-to-join rankings updated for 2026.",
+  keywords: ["adult dating sites", "best dating sites by country", "casual dating", "18+ dating", "discreet dating"],
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "OffersMania",
-    description:
-      "Compare AI tools, software and online offers.",
+    title: "OffersMania — Best Adult Dating Sites by Country",
+    description: "Compare adult dating sites by country for discreet 18+ chat and casual connections. Free to join.",
     type: "website",
+    siteName: "OffersMania",
   },
+  other: { rating: "adult" },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("om-theme")||"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("om-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.style.colorScheme="dark";}})();`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${jakarta.variable}`}
-    >
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning className={`${spaceGrotesk.variable} ${jakarta.variable}`}>
       <head>
-        <meta
-          name="mitgo-verification"
-          content="e64e7c6e-d239-45bb-a2d4-e80883b809cf"
-        />
+        <meta name="mitgo-verification" content="e64e7c6e-d239-45bb-a2d4-e80883b809cf" />
+        <meta name="rating" content="adult" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-ink font-sans text-fg antialiased">
