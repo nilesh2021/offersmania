@@ -4,7 +4,7 @@ import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/gaybloom");
 
-const offers = offersBySlugs(["gaybloom", "pridepair"]);
+const offers = offersBySlugs(["realsexclub", "cheekycrush", "naughtycharm", "dirtydating", "fuckfinder"]);
 
 export default function GaybloomPage() {
   return (
@@ -18,19 +18,14 @@ export default function GaybloomPage() {
           </span>
         </>
       }
-      subtitle="GayBloom and PridePair are built for gay, bi, and queer men — chat, dates, and chemistry without the mainstream noise."
-      intro="Compare LGBTQ+ dating for men — GayBloom and PridePair are gay dating apps built for chat, dates, and chemistry without mainstream noise."
+      subtitle="The same five general adult platforms ranked site-wide — chat, dates, and chemistry. State who you are looking for in your profile and filter after you join."
+      intro="LGBTQ+ dating for men on general adult platforms with large member pools — compare the five ranked here, join free, and be upfront about who you want to meet."
       offers={offers}
       faqs={[
         {
-          question: "What is GayBloom?",
+          question: "Which site is best for LGBTQ+ men?",
           answer:
-            "GayBloom is an online dating platform designed for men in the LGBTQ+ community who want to meet, chat, and explore new connections.",
-        },
-        {
-          question: "How is PridePair different?",
-          answer:
-            "PridePair is a pride-forward dating room with a similar chat-first energy. Try both if you want a wider pool.",
+            "Start with RealSexClub for direct intent or CheekyCrush for chat-first flirting. All five platforms ranked here accept LGBTQ+ members — set your preferences in your profile after joining.",
         },
         {
           question: "Is it free to join?",

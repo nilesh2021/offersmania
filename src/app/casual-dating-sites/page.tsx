@@ -1,10 +1,9 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { hubOffers, offersBySlugs } from "@/data/datingOffers";
+import { hubOffers } from "@/data/datingOffers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/casual-dating-sites");
 
-const extra = offersBySlugs(["fetishpartner"]);
 
 export default function CasualDatingSitesPage() {
   return (
@@ -20,12 +19,12 @@ export default function CasualDatingSitesPage() {
       }
       subtitle="Meet adults who want the same energy — flirting, chat, and nights that stay between you."
       intro="These casual dating sites are built for chemistry without a five-year plan. Compare worldwide 18+ platforms, join free, browse, and talk when it clicks."
-      offers={[...hubOffers, ...extra]}
+      offers={hubOffers}
       faqs={[
         {
           question: "What are the best casual dating sites?",
           answer:
-            "Casual dating sites focus on flirting, chat, and chemistry without a long-term default. RealSexClub is our top worldwide pick; FetishPartner suits a more alternative crowd.",
+            "Casual dating sites focus on flirting, chat, and chemistry without a long-term default. RealSexClub is our top worldwide pick for direct intent.",
         },
         {
           question: "Can I use these sites for free?",
@@ -35,7 +34,7 @@ export default function CasualDatingSitesPage() {
         {
           question: "Which casual site is best?",
           answer:
-            "RealSexClub is the top worldwide pick. FetishPartner is better if you want a more alternative crowd.",
+            "RealSexClub is the top worldwide pick. CheekyCrush is better if you want a flirtier, chat-first start.",
         },
       ]}
       guides={[

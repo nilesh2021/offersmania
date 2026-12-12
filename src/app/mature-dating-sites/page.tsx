@@ -4,7 +4,7 @@ import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/mature-dating-sites");
 
-const offers = offersBySlugs(["milffinder", "grannyhunter", "cheekycrush"]);
+const offers = offersBySlugs(["cheekycrush", "naughtycharm", "realsexclub", "dirtydating", "fuckfinder"]);
 
 export default function MatureDatingSitesPage() {
   return (
@@ -30,7 +30,7 @@ export default function MatureDatingSitesPage() {
         {
           question: "Which site should I try first?",
           answer:
-            "MilfFinder is the strongest match for mature women and admirers. Grannyhunter leans older. CheekyCrush is a broader flirty option.",
+            "Start with CheekyCrush or NaughtyCharm for a flirty, conversation-first pace. The same five general platforms ranked here welcome adults 40+ — say your age range and intent in your profile.",
         },
         {
           question: "Is it free?",

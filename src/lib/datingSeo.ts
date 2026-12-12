@@ -63,8 +63,8 @@ const nicheSeo: Record<string, DatingSeoEntry> = {
   },
   "/gaybloom": {
     title: "Best LGBTQ+ Dating for Men (2026)",
-    description: "Compare GayBloom, PridePair, and gay dating apps for men in the LGBTQ+ community. Chat-first platforms — see rankings and join free.",
-    keywords: ["LGBTQ dating for men", "gay dating apps", "GayBloom", "PridePair", "gay chat dating"],
+    description: "Compare adult dating platforms for men in the LGBTQ+ community. Chat-first general platforms ranked — see picks and join free.",
+    keywords: ["LGBTQ dating for men", "gay dating apps", "gay dating sites", "gay chat dating"],
     sitemapPriority: 0.7,
   },
   "/realsexclub-canada": {

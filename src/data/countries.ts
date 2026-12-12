@@ -183,7 +183,7 @@ export const COUNTRIES: Country[] = [
     name: "Germany",
     demonym: "German",
     cities: ["Berlin", "Munich", "Hamburg", "Cologne", "Frankfurt"],
-    offerSlugs: ["realsexclub", "dirtydating", "naughtycharm", "cheekycrush", "fetishpartner"],
+    offerSlugs: ["realsexclub", "dirtydating", "naughtycharm", "cheekycrush", "fuckfinder"],
     heroAccent: "Germany",
     intro:
       "Compare adult dating sites Germany with active members in Berlin, Munich, Hamburg, and beyond — discreet signup, fast chat, and direct intent in English-friendly rooms.",

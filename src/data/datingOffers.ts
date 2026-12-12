@@ -75,66 +75,6 @@ export const allDatingOffers: DatingOffer[] = [
     countries: EVERYWHERE,
     glow: "from-orange-400/25 to-rose-800/20",
   },
-  {
-    rank: 6,
-    name: "FetishPartner",
-    rating: "9.0",
-    bestFor: "Alternative dating",
-    slug: "fetishpartner",
-    tagline: "A niche community for adults with specific tastes and no judgment.",
-    bullets: ["Unique matching", "Open-minded members", "Simple profiles"],
-    hub: false,
-    countries: EVERYWHERE,
-    glow: "from-violet-400/25 to-fuchsia-800/20",
-  },
-  {
-    rank: 1,
-    name: "GayBloom",
-    rating: "9.5",
-    bestFor: "LGBTQ+ men",
-    slug: "gaybloom",
-    tagline: "Meet, chat, and connect with men in a welcoming LGBTQ+ space.",
-    bullets: ["Built for men", "Private messaging", "Inclusive community"],
-    hub: false,
-    countries: EVERYWHERE,
-    glow: "from-violet-400/35 to-fuchsia-600/20",
-  },
-  {
-    rank: 2,
-    name: "PridePair",
-    rating: "9.3",
-    bestFor: "Queer connections",
-    slug: "pridepair",
-    tagline: "Pride-forward dating for chemistry, dates, and something real.",
-    bullets: ["LGBTQ+ focused", "Chat-first", "Worldwide"],
-    hub: false,
-    countries: EVERYWHERE,
-    glow: "from-pink-400/30 to-violet-700/20",
-  },
-  {
-    rank: 1,
-    name: "MilfFinder",
-    rating: "9.4",
-    bestFor: "Mature women",
-    slug: "milffinder",
-    tagline: "Connect with confident, experienced women who know what they want.",
-    bullets: ["Mature community", "Direct matching", "Fast join"],
-    hub: false,
-    countries: EVERYWHERE,
-    glow: "from-rose-400/30 to-amber-700/15",
-  },
-  {
-    rank: 2,
-    name: "Grannyhunter",
-    rating: "9.2",
-    bestFor: "50+ connections",
-    slug: "grannyhunter",
-    tagline: "Companionship and chemistry for adults who prefer experience.",
-    bullets: ["Older singles", "Discreet chat", "Easy profiles"],
-    hub: false,
-    countries: EVERYWHERE,
-    glow: "from-amber-400/25 to-rose-800/15",
-  },
 ];
 
 export const hubOffers = allDatingOffers.filter((offer) => offer.hub);
@@ -146,8 +86,10 @@ export function offersForCountry(country: { offerSlugs: string[] }): DatingOffer
   return ordered.length > 0 ? ordered : hubOffers;
 }
 
-/** @deprecated Use hubOffers — kept so older pages keep compiling during the restyle. */
 export const datingOffers = hubOffers;
+
+/** The only offers on the site: 5 general offers, applicable to every country. */
+export const GENERAL_OFFER_SLUGS = hubOffers.map((o) => o.slug);
 
 export function offersBySlugs(slugs: string[]) {
   return slugs

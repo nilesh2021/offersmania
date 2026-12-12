@@ -4,7 +4,7 @@ import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/senior-dating-sites");
 
-const offers = offersBySlugs(["grannyhunter", "milffinder", "cheekycrush"]);
+const offers = offersBySlugs(["cheekycrush", "naughtycharm", "realsexclub", "dirtydating", "fuckfinder"]);
 
 export default function SeniorDatingSitesPage() {
   return (
@@ -20,13 +20,13 @@ export default function SeniorDatingSitesPage() {
       }
       subtitle="Dating rooms for older adults — friendship, chemistry, and private chat without the noise."
       intro="Senior dating sites for adults 50+ who want companionship or chemistry — compare discreet platforms ranked for experienced singles."
-      primarySlug="grannyhunter"
+      primarySlug="cheekycrush"
       offers={offers}
       faqs={[
         {
           question: "Are these sites for seniors?",
           answer:
-            "They attract older adults looking for companionship or chemistry. Grannyhunter is the most 50+ focused option here.",
+            "These general platforms attract adults of all ages, including 50+ members looking for companionship or chemistry. Start with CheekyCrush and set your preferred age range after joining.",
         },
         {
           question: "Is it safe?",
