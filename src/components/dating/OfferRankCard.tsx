@@ -1,42 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { DatingOffer } from "@/data/datingOffers";
+import type { DatingOffer, TrackingCountry } from "@/data/offers";
+import { goHref } from "@/lib/goHref";
 import { offerImage } from "@/lib/images";
 
 type Props = {
   offer: DatingOffer;
   featured?: boolean;
-  href?: string;
-  external?: boolean;
+  trackingCountry: TrackingCountry;
+  placement?: "card" | "table" | "niche" | "bottom";
+  badgeLabel?: string;
 };
 
 export default function OfferRankCard({
   offer,
-  featured = offer.rank === 1,
-  href,
-  external,
+  featured = false,
+  trackingCountry,
+  placement = "card",
+  badgeLabel,
 }: Props) {
-  const target = href ?? `/go/${offer.slug}`;
+  const target = goHref(offer.slug, trackingCountry, placement);
   const image = offerImage(offer.slug);
   const ctaClass = featured
     ? "stay-white inline-flex items-center justify-center rounded-full bg-[#d4af37] px-6 py-3 text-sm font-semibold text-[#1a1204] shadow-[0_8px_24px_rgba(212,175,55,0.35)] transition hover:scale-[1.02] hover:bg-[#e4c45a]"
     : "stay-white inline-flex items-center justify-center rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)] transition hover:bg-rose-500";
 
-  const cta = external ? (
-    <a
-      href={target}
-      target="_blank"
-      rel="nofollow sponsored noopener noreferrer"
-      className={ctaClass}
-    >
-      Visit {offer.name}
-    </a>
-  ) : (
-    <Link href={target} rel="nofollow sponsored" className={ctaClass}>
+  const cta = (
+    <Link href={target} rel="nofollow sponsored noopener noreferrer" className={ctaClass}>
       Visit {offer.name}
     </Link>
   );
+
+  const featuredBadge = badgeLabel ?? "Top pick";
+  const secondaryBadge = badgeLabel ?? "Also worth trying";
 
   if (featured) {
     return (
@@ -46,7 +43,7 @@ export default function OfferRankCard({
             <Image src={image.src} alt={image.alt} fill sizes="(max-width: 1024px) 100vw, 320px" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-black/25" />
             <span className="absolute left-4 top-4 rounded-full border border-[#d4af37]/40 bg-black/55 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#f3c9a8] backdrop-blur-sm">
-              #{offer.rank} · Most wanted
+              {featuredBadge}
             </span>
           </div>
           <div className="relative flex flex-1 flex-col gap-4 p-5 md:p-6 lg:flex-row lg:items-center lg:justify-between">
@@ -55,10 +52,7 @@ export default function OfferRankCard({
               aria-hidden
             />
             <div className="relative max-w-2xl">
-              <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white">
-                {offer.rating} / 10
-              </span>
-              <h3 className="font-display mt-3 text-2xl font-bold text-white md:text-3xl">
+              <h3 className="font-display mt-1 text-2xl font-bold text-white md:text-3xl">
                 {offer.name}
               </h3>
               <p className="mt-2 text-sm font-medium uppercase tracking-[0.16em] text-[#f3c9a8]">
@@ -98,17 +92,14 @@ export default function OfferRankCard({
         <div className="flex gap-4">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-white/15 sm:h-28 sm:w-28">
             <Image src={image.src} alt={image.alt} fill sizes="112px" className="object-cover" />
-            <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-[#f3c9a8] backdrop-blur-sm">
-              #{offer.rank}
-            </span>
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display text-xl font-semibold text-white">
                 {offer.name}
               </h3>
-              <span className="text-xs font-semibold text-rose-300">
-                {offer.rating}/10
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-rose-300/90">
+                {secondaryBadge}
               </span>
             </div>
             <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#f3c9a8]">

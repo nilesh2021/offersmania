@@ -1,13 +1,11 @@
 import DatingShell from "@/components/dating/DatingShell";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { getActiveCountry } from "@/lib/serverCountry";
 
-export default async function SiteChrome({ children }: { children: React.ReactNode }) {
-  const country = await getActiveCountry();
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <DatingShell>
-      <Header activeCountryCode={country.code} />
+      <Header />
       <main className="min-h-screen">{children}</main>
       <Footer />
     </DatingShell>

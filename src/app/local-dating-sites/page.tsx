@@ -1,41 +1,45 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { offersBySlugs } from "@/data/datingOffers";
+import { offersByIds } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/local-dating-sites");
 
-const offers = offersBySlugs(["fuckfinder", "realsexclub", "dirtydating"]);
+const offers = offersByIds(["fuckfinder", "realsexclub", "singleflirt"]);
+const trackingCountry = "worldwide" as const;
 
 export default function LocalDatingSitesPage() {
   return (
     <DatingPageLayout
-      eyebrow="Nearby · 18+"
+      eyebrow="Local · 18+"
       title={
         <>
-          Someone{" "}
+          Location filters{" "}
           <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
-            close enough
+            after you join
           </span>
         </>
       }
-      subtitle="Location-first matching for adults who would rather meet than message for weeks."
-      intro="The best local dating sites put distance first — meet singles near you on adult platforms built for tonight, not endless texting."
-      primarySlug="fuckfinder"
+      subtitle="FuckFinder is listed first because the brand stresses nearby matching—still a general adult offer, not a map we control."
+      intro="Local dating on OffersMania means enabling distance or city filters inside the advertiser’s tools. We link out with worldwide tracking unless you use a country page."
       offers={offers}
+      trackingCountry={trackingCountry}
+      primarySlug="fuckfinder"
       faqs={[
         {
-          question: "Which site is best for local dating?",
-          answer:
-            "FuckFinder is built around people nearby. RealSexClub and DirtyDating also let you filter by location after you join.",
+          question: "Do you verify who is near me?",
+          answer: "No. We never see member locations—only the advertiser does after you create an account.",
         },
         {
-          question: "Does this work in smaller towns?",
-          answer:
-            "Density is higher in cities. Try more than one platform if your town is quiet.",
+          question: "Which offer should I try first?",
+          answer: "Start with FuckFinder if proximity matters; otherwise compare all three from the homepage table.",
+        },
+        {
+          question: "Are these hookup guarantees?",
+          answer: "No guarantees. Stay safe, meet in public if you go offline, and never send money.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
+        { href: "/", title: "Homepage" },
         { href: "/casual-dating-sites", title: "Casual" },
         { href: "/best-dating-sites-usa", title: "USA" },
       ]}

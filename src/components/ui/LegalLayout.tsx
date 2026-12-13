@@ -10,7 +10,7 @@ type Props = {
 
 export default function LegalLayout({
   title,
-  updated = "December 2026",
+  updated = "December 2025",
   children,
 }: Props) {
   return (

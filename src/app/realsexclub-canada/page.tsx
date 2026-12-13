@@ -1,50 +1,46 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { offersBySlugs } from "@/data/datingOffers";
+import { offersByIds } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/realsexclub-canada");
 
-const CANADA_LINK =
-  "https://t.crdtg3.com/358917/10277/0?po=6456&aff_sub5=SF_006OG000004lmDN";
-
-const offers = offersBySlugs(["realsexclub"]);
+const offers = offersByIds(["realsexclub"]);
+const trackingCountry = "canada" as const;
 
 export default function RealSexClubCanadaPage() {
   return (
     <DatingPageLayout
-      eyebrow="#1 in Canada · 18+"
+      eyebrow="Canada · RealSexClub"
       title={
         <>
-          RealSexClub{" "}
+          RealSexClub for{" "}
           <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
-            Canada
+            Canadian members
           </span>
         </>
       }
-      subtitle="Casual dating, adult chat, and discreet matches for Canadian adults who want chemistry without the noise."
-      intro="Our RealSexClub Canada review covers adult dating, discreet chat, and casual matches for Canadian singles — fast signup, mobile-friendly, and private by default."
+      subtitle="One affiliate offer, Canada tracking on the outbound link—same platform as our other RealSexClub buttons."
+      intro="This page exists for people searching RealSexClub plus Canada. We link through /go/realsexclub with country=canada so your dashboard shows the source."
       offers={offers}
-      primaryExternalHref={CANADA_LINK}
+      trackingCountry={trackingCountry}
       faqs={[
         {
-          question: "Is RealSexClub available in Canada?",
-          answer:
-            "Yes. Canadian users can register and explore matches and chat features.",
+          question: "Is this a separate Canadian product?",
+          answer: "No. It is the same RealSexClub offer with Canada in the aff_sub3 parameter.",
         },
         {
-          question: "Is registration free?",
-          answer:
-            "Registration is typically free. Some premium features may require a paid upgrade.",
+          question: "Can I use the main Canada ranking instead?",
+          answer: "Yes — /best-dating-sites-canada lists all three general offers with Canadian copy.",
         },
         {
-          question: "Can I use RealSexClub on mobile?",
-          answer: "Yes. The platform is optimized for phones, tablets, and desktop.",
+          question: "Is signup free?",
+          answer: "Registration is typically free on the advertiser site; upgrades are optional.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
+        { href: "/best-dating-sites-canada", title: "Canada ranking" },
+        { href: "/", title: "Homepage" },
         { href: "/casual-dating-sites", title: "Casual" },
-        { href: "/best-dating-sites-usa", title: "USA" },
       ]}
       faqId="realsexclub-canada-faq"
     />

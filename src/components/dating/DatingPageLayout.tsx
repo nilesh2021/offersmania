@@ -4,7 +4,8 @@ import DatingFaq, { type DatingFaqItem } from "@/components/dating/DatingFaq";
 import DatingHero from "@/components/dating/DatingHero";
 import OfferRankCard from "@/components/dating/OfferRankCard";
 import Container from "@/components/ui/Container";
-import type { DatingOffer } from "@/data/datingOffers";
+import type { DatingOffer, TrackingCountry } from "@/data/offers";
+import { goHref } from "@/lib/goHref";
 import type { SiteImage } from "@/lib/images";
 
 type GuideLink = {
@@ -17,13 +18,14 @@ type Props = {
   title: React.ReactNode;
   subtitle: string;
   offers: DatingOffer[];
+  trackingCountry: TrackingCountry;
   faqs: DatingFaqItem[];
   intro?: string;
   primarySlug?: string;
-  primaryExternalHref?: string;
   guides?: GuideLink[];
   faqId?: string;
   heroImage?: SiteImage;
+  affiliateNote?: boolean;
 };
 
 export default function DatingPageLayout({
@@ -31,16 +33,18 @@ export default function DatingPageLayout({
   title,
   subtitle,
   offers,
+  trackingCountry,
   faqs,
   intro,
   primarySlug,
-  primaryExternalHref,
   guides,
   faqId,
   heroImage,
+  affiliateNote = true,
 }: Props) {
   const featured = offers[0];
-  const primaryHref = primaryExternalHref ?? `/go/${primarySlug ?? featured?.slug}`;
+  const heroSlug = primarySlug ?? featured?.slug ?? "fuckfinder";
+  const primaryHref = goHref(heroSlug, trackingCountry, "hero");
 
   return (
     <div>
@@ -51,7 +55,6 @@ export default function DatingPageLayout({
         primary={{
           href: primaryHref,
           label: featured ? `Join ${featured.name}` : "See top picks",
-          external: Boolean(primaryExternalHref),
         }}
         secondary={{ href: "#rankings", label: "See rankings" }}
         image={heroImage}
@@ -70,21 +73,25 @@ export default function DatingPageLayout({
       <section id="rankings" className="scroll-mt-4 px-4 py-6 md:py-8">
         <Container size="md">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#f3c9a8]">
-            Ranked for tonight
+            Editor&apos;s shortlist
           </p>
           <h2 className="font-display mt-2 text-center text-2xl font-bold text-white md:text-3xl">
-            Where chemistry actually happens
+            Platforms we link to from this page
           </h2>
+          {affiliateNote && (
+            <p className="mx-auto mt-3 max-w-lg text-center text-xs text-slate-500">
+              Some links are affiliate links; we may earn a commission at no extra cost to you.
+            </p>
+          )}
           <div className="mt-6 space-y-3">
             {offers.map((offer, i) => (
               <OfferRankCard
                 key={offer.slug}
-                offer={{ ...offer, rank: i + 1 }}
+                offer={offer}
                 featured={i === 0}
-                href={
-                  primaryExternalHref && i === 0 ? primaryExternalHref : undefined
-                }
-                external={Boolean(primaryExternalHref && i === 0)}
+                trackingCountry={trackingCountry}
+                placement="card"
+                badgeLabel={i === 0 ? "Top pick" : "Also worth trying"}
               />
             ))}
           </div>

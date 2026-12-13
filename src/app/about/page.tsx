@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const pillars = [
   { icon: Compass, title: "Clear rankings", text: "We rank adult dating platforms by intent — casual, local, mature, serious — and by country, so you compare rooms that fit what you want." },
   { icon: Globe2, title: "Country by country", text: `Coverage starts with ${COUNTRIES.map((c) => c.name.replace(/^the /, "")).join(", ")}, plus worldwide rankings. Rankings differ by country because member bases differ.` },
-  { icon: LineChart, title: "Features over slogans", text: "Free-to-join access, chat speed, privacy controls, and member activity sit next to the pitch so trade-offs stay visible." },
+  { icon: LineChart, title: "Small catalog", text: "We promote a handful of CrakRevenue SOI offers—FuckFinder, RealSexClub, SingleFlirt, ManFinder, and Germany-only Fremdgehen69—through /go tracking links." },
   { icon: ShieldCheck, title: "Safety first", text: "Every site listed here is 18+ only. We flag privacy controls, blocking and reporting, and remind readers to never send money." },
   { icon: HeartHandshake, title: "Affiliate-aware", text: "Some outbound links are partnerships and may earn a commission at no extra cost to you. Rankings stay editorial; we disclose the model openly." },
 ];
@@ -26,7 +26,7 @@ export default function AboutPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f3c9a8]">About · 18+</p>
           <h1 className="font-display mt-4 text-4xl font-bold md:text-6xl">Adult dating, compared by country.</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-            OffersMania is an 18+ comparison site for adult dating. We research discreet platforms for chat and casual connections, rank them by country and intent, and send you to the room that fits — free to join, no account with us.
+            OffersMania is an 18+ comparison site. We do not run a dating app—we explain a tiny set of affiliate offers, pass clicks through /go for transparent tracking, and keep the homepage identical worldwide.
           </p>
         </Container>
       </section>

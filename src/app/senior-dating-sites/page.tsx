@@ -1,48 +1,46 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { offersBySlugs } from "@/data/datingOffers";
+import { offersByIds } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/senior-dating-sites");
 
-const offers = offersBySlugs(["cheekycrush", "naughtycharm", "realsexclub", "dirtydating", "fuckfinder"]);
+const offers = offersByIds(["singleflirt", "realsexclub", "fuckfinder"]);
+const trackingCountry = "worldwide" as const;
 
 export default function SeniorDatingSitesPage() {
   return (
     <DatingPageLayout
-      eyebrow="50+ · discreet"
+      eyebrow="Senior · 18+"
       title={
         <>
-          Companionship with{" "}
-          <span className="bg-gradient-to-r from-amber-200 to-rose-300 bg-clip-text text-transparent">
-            an edge
+          Dating guides for{" "}
+          <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
+            adults 50+
           </span>
         </>
       }
-      subtitle="Dating rooms for older adults — friendship, chemistry, and private chat without the noise."
-      intro="Senior dating sites for adults 50+ who want companionship or chemistry — compare discreet platforms ranked for experienced singles."
-      primarySlug="cheekycrush"
+      subtitle="Honest disclaimer: these are the same adult affiliate offers—not senior-exclusive networks."
+      intro="Searchers land here looking for senior-friendly language. We point to general platforms and urge caution with photos, money requests, and offline meets."
       offers={offers}
+      trackingCountry={trackingCountry}
       faqs={[
         {
-          question: "Are these sites for seniors?",
-          answer:
-            "These general platforms attract adults of all ages, including 50+ members looking for companionship or chemistry. Start with CheekyCrush and set your preferred age range after joining.",
+          question: "Is there a senior-only database?",
+          answer: "Not in our catalog. You rely on the advertiser’s age filters and your own screening.",
         },
         {
-          question: "Is it safe?",
-          answer:
-            "Use privacy controls, never send money, and report suspicious profiles. Meet in public if you go offline.",
+          question: "Safety tips?",
+          answer: "Never wire money, keep first meets public, and report suspicious accounts on the host platform.",
         },
         {
-          question: "Can I join for free?",
-          answer:
-            "Registration is typically free. Messaging extras may sit behind a premium plan.",
+          question: "Why affiliate links?",
+          answer: "We earn when you click /go and sign up. That funds the site but does not vet members.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
         { href: "/mature-dating-sites", title: "Mature" },
-        { href: "/casual-dating-sites", title: "Casual" },
+        { href: "/", title: "Homepage" },
+        { href: "/christian-dating-sites", title: "Christian" },
       ]}
       faqId="senior-dating-faq"
     />

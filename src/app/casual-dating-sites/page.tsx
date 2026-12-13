@@ -1,9 +1,11 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { hubOffers } from "@/data/datingOffers";
+import { getWorldwideMainOffers } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/casual-dating-sites");
 
+const offers = getWorldwideMainOffers();
+const trackingCountry = "worldwide" as const;
 
 export default function CasualDatingSitesPage() {
   return (
@@ -11,34 +13,33 @@ export default function CasualDatingSitesPage() {
       eyebrow="Casual · 18+"
       title={
         <>
-          Casual connections,{" "}
+          Casual dating offers,{" "}
           <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
-            zero performance
+            same small catalog
           </span>
         </>
       }
-      subtitle="Meet adults who want the same energy — flirting, chat, and nights that stay between you."
-      intro="These casual dating sites are built for chemistry without a five-year plan. Compare worldwide 18+ platforms, join free, browse, and talk when it clicks."
-      offers={hubOffers}
+      subtitle="These are general adult platforms—not apps we run. Tap through to compare signup flows and chat tools."
+      intro="Casual dating here means adults who want flirty chat without promising marriage. We link to FuckFinder, RealSexClub, and SingleFlirt through tracked /go URLs."
+      offers={offers}
+      trackingCountry={trackingCountry}
       faqs={[
         {
-          question: "What are the best casual dating sites?",
+          question: "Are these casual-only products?",
           answer:
-            "Casual dating sites focus on flirting, chat, and chemistry without a long-term default. RealSexClub is our top worldwide pick for direct intent.",
+            "No. They are broad adult dating offers. People use them for casual chat; others look for repeat chemistry. Read profiles and ask directly.",
         },
         {
-          question: "Can I use these sites for free?",
-          answer:
-            "Registration is typically free. Premium plans unlock extra messaging and visibility.",
+          question: "Is signup free?",
+          answer: "The offers we promote typically allow free registration. Paid upgrades are optional on the advertiser side.",
         },
         {
-          question: "Which casual site is best?",
-          answer:
-            "RealSexClub is the top worldwide pick. CheekyCrush is better if you want a flirtier, chat-first start.",
+          question: "How do I leave OffersMania?",
+          answer: "Every button hits /go first so we can track the click, then you land on the advertiser’s site.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
+        { href: "/", title: "Homepage" },
         { href: "/tinder-alternatives", title: "Tinder alternatives" },
         { href: "/local-dating-sites", title: "Local" },
       ]}

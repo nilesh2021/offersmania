@@ -1,45 +1,47 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { offersBySlugs } from "@/data/datingOffers";
+import { offersByIds } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
-export const metadata = buildDatingMetadata(
-  "/serious-relationship-dating-sites",
-);
+export const metadata = buildDatingMetadata("/serious-relationship-dating-sites");
 
-const offers = offersBySlugs(["naughtycharm", "cheekycrush", "realsexclub"]);
+const offers = offersByIds(["singleflirt", "fuckfinder", "realsexclub"]);
+const trackingCountry = "worldwide" as const;
 
 export default function SeriousRelationshipDatingSitesPage() {
   return (
     <DatingPageLayout
-      eyebrow="Chemistry that lasts"
+      eyebrow="Serious · 18+"
       title={
         <>
-          More than{" "}
+          Long-term intent on{" "}
           <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
-            a single night
+            casual brands
           </span>
         </>
       }
-      subtitle="Start with conversation. Keep it if it turns into something you actually want to keep."
-      intro="Serious dating sites for adults who want chemistry that could become a relationship — compare conversation-first platforms and be honest about intent."
-      primarySlug="naughtycharm"
+      subtitle="Relationship-minded adults sometimes use general adult sites—be clear in chat about what you want."
+      intro="Our serious relationship page does not unlock different products. It reorders SingleFlirt first because chat-heavy flows suit slower getting-to-know-you messages."
       offers={offers}
+      trackingCountry={trackingCountry}
+      primarySlug="singleflirt"
       faqs={[
         {
-          question: "Can I use adult dating sites for a real relationship?",
-          answer:
-            "Plenty of people start with chemistry and stay. Say what you want in your profile and take the chat at your pace.",
+          question: "Will I only meet marriage-minded people?",
+          answer: "Unlikely. These are casual adult offers—state your intent early and walk away if goals misalign.",
         },
         {
-          question: "Which platform is best for that?",
-          answer:
-            "NaughtyCharm and CheekyCrush lean more dating/chat. RealSexClub is more direct — still fine if you are honest about intent.",
+          question: "Better than mainstream apps?",
+          answer: "Different tradeoffs. You skip our site entirely if you prefer mainstream relationship apps.",
+        },
+        {
+          question: "How does tracking work?",
+          answer: "Buttons use /go with aff_sub4 showing which page and placement you clicked.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
-        { href: "/christian-dating-sites", title: "Values-first" },
-        { href: "/mature-dating-sites", title: "Mature" },
+        { href: "/christian-dating-sites", title: "Christian" },
+        { href: "/", title: "Homepage" },
+        { href: "/casual-dating-sites", title: "Casual" },
       ]}
       faqId="serious-dating-faq"
     />

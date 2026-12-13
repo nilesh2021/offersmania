@@ -20,13 +20,11 @@ export default function PrivacyPolicy() {
         analytics. If you contact us, we receive the details you send (name, email, and message). We do not operate
         dating profiles and do not collect dating-account credentials.
       </p>
-      <h2>Country detection cookies</h2>
+      <h2>Country cookie (legacy)</h2>
       <p>
-        We use a cookie named <strong>om-country</strong> to remember the country ranking you should see. It is set
-        from CDN geo headers (such as Vercel or Cloudflare country headers) on your first visit, or when you use the
-        country switcher. It stores a country code only, stays on your device for up to one year, and personalizes
-        rankings and affiliate destinations. You can change it anytime with the country switcher or clear it in your
-        browser.
+        Our edge proxy may still set an <strong>om-country</strong> cookie from CDN geo headers. The homepage no longer
+        personalizes rankings from that cookie—use country landing pages or the header links instead. You can clear the
+        cookie in your browser at any time.
       </p>
       <h2>Age-confirmation cookie</h2>
       <p>
@@ -40,9 +38,9 @@ export default function PrivacyPolicy() {
       </p>
       <h2>Affiliate links</h2>
       <p>
-        Outbound links to dating platforms are affiliate partnerships, often with a country-specific destination.
-        Clicking those links may allow a partner to know you came from OffersMania and which country ranking you used.
-        We do not sell your personal information.
+        Outbound links go through <code>/go</code> and append CrakRevenue sub-parameters (country, placement, and
+        aff_sub2=offersmania). Partners may see that you arrived from OffersMania. We do not sell your personal
+        information.
       </p>
       <h2>Contact</h2>
       <p>For privacy questions, email hello@offersmania.com.</p>

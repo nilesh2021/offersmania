@@ -1,10 +1,11 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { offersBySlugs } from "@/data/datingOffers";
+import { offersByIds } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/gaybloom");
 
-const offers = offersBySlugs(["realsexclub", "cheekycrush", "naughtycharm", "dirtydating", "fuckfinder"]);
+const offers = offersByIds(["manfinder", "fuckfinder", "realsexclub", "singleflirt"]);
+const trackingCountry = "worldwide" as const;
 
 export default function GaybloomPage() {
   return (
@@ -12,36 +13,37 @@ export default function GaybloomPage() {
       eyebrow="LGBTQ+ · for men"
       title={
         <>
-          Meet men who{" "}
+          Men seeking men?{" "}
           <span className="bg-gradient-to-r from-violet-300 via-rose-300 to-[#f3c9a8] bg-clip-text text-transparent">
-            actually get it
+            Start with ManFinder
           </span>
         </>
       }
-      subtitle="The same five general adult platforms ranked site-wide — chat, dates, and chemistry. State who you are looking for in your profile and filter after you join."
-      intro="LGBTQ+ dating for men on general adult platforms with large member pools — compare the five ranked here, join free, and be upfront about who you want to meet."
+      subtitle="ManFinder is the niche offer in our catalog; the other three are general adult platforms—state your intent in your profile."
+      intro="We do not operate a gay-only network. ManFinder is promoted for men-to-men chat; the general offers below are adult sites where you filter and self-describe after signup."
       offers={offers}
+      trackingCountry={trackingCountry}
+      primarySlug="manfinder"
       faqs={[
         {
-          question: "Which site is best for LGBTQ+ men?",
+          question: "Is ManFinder only for gay men?",
           answer:
-            "Start with RealSexClub for direct intent or CheekyCrush for chat-first flirting. All five platforms ranked here accept LGBTQ+ members — set your preferences in your profile after joining.",
+            "It is positioned for men seeking men in our affiliate catalog. Use the profile and search tools on that site to clarify what you want.",
         },
         {
-          question: "Is it free to join?",
+          question: "Why list general sites too?",
           answer:
-            "Most users can register and explore basic features for free. Premium options may unlock extra messaging and visibility.",
+            "Some visitors already know those brands. We list them with honest copy—not as dedicated LGBTQ products.",
         },
         {
-          question: "Can I use this on my phone?",
-          answer:
-            "Yes. Both platforms work in mobile browsers for on-the-go chat and browsing.",
+          question: "Is this page geo-targeted?",
+          answer: "Tracking uses worldwide on /go unless you arrived from a country landing page with different copy.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
+        { href: "/", title: "Homepage" },
         { href: "/casual-dating-sites", title: "Casual" },
-        { href: "/local-dating-sites", title: "Local" },
+        { href: "/best-dating-sites-uk", title: "UK" },
       ]}
       faqId="gaybloom-faq"
     />

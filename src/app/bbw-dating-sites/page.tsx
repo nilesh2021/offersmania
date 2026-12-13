@@ -1,40 +1,46 @@
 import DatingPageLayout from "@/components/dating/DatingPageLayout";
-import { hubOffers } from "@/data/datingOffers";
+import { getWorldwideMainOffers } from "@/data/offers";
 import { buildDatingMetadata } from "@/lib/datingSeo";
 
 export const metadata = buildDatingMetadata("/bbw-dating-sites");
 
+const offers = getWorldwideMainOffers();
+const trackingCountry = "worldwide" as const;
+
 export default function BbwDatingSitesPage() {
   return (
     <DatingPageLayout
-      eyebrow="Body-positive · 18+"
+      eyebrow="BBW · 18+"
       title={
         <>
-          Desire without{" "}
+          Body-positive search,{" "}
           <span className="bg-gradient-to-r from-rose-400 to-[#f3c9a8] bg-clip-text text-transparent">
-            the disclaimer
+            general offers
           </span>
         </>
       }
-      subtitle="Worldwide adult rooms with large member bases — show up as you are and talk to people who want you."
-      intro="BBW dating sites and body-positive adult platforms with real member volume — compare where plus-size singles get seen and messaged."
-      offers={hubOffers}
+      subtitle="We do not promise BBW-only databases—these are broad adult sites where you present yourself honestly."
+      intro="This guide answers BBW dating queries with the same three affiliate platforms. Use photos and bios that reflect who you are; block anyone rude."
+      offers={offers}
+      trackingCountry={trackingCountry}
       faqs={[
         {
-          question: "What are the best BBW dating sites?",
-          answer:
-            "Dedicated BBW apps are rare; these large adult platforms have strong plus-size communities. Look for active local members and profiles that match the energy you want.",
+          question: "Are these plus-size exclusive?",
+          answer: "No. They are general CrakRevenue SOI offers listed site-wide.",
         },
         {
-          question: "Which should I try first?",
-          answer:
-            "Start with RealSexClub for casual chemistry, or NaughtyCharm if you want a flirty dating feel.",
+          question: "How do I avoid fetish trolls?",
+          answer: "Use in-app block/report tools and do not share personal contact info too early.",
+        },
+        {
+          question: "Can I stay anonymous at first?",
+          answer: "Most advertisers let you browse before uploading photos—check their privacy settings.",
         },
       ]}
       guides={[
-        { href: "/", title: "All rankings" },
+        { href: "/", title: "Homepage" },
         { href: "/casual-dating-sites", title: "Casual" },
-        { href: "/mature-dating-sites", title: "Mature" },
+        { href: "/local-dating-sites", title: "Local" },
       ]}
       faqId="bbw-dating-faq"
     />

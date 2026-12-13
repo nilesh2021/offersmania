@@ -1,18 +1,16 @@
+import type { TrackingCountry } from "@/data/offers";
+
 export type Country = {
-  /** ISO 3166-1 alpha-2 code, or "WW" for the worldwide fallback. */
   code: string;
-  /** URL slug suffix, e.g. "usa" in /best-dating-sites-usa. Empty for worldwide. */
   slug: string;
-  /** Public path for this country's landing page. */
   path: string;
   name: string;
   demonym: string;
   cities: string[];
   image: { src: string; alt: string };
-  /** Ordered offer slugs for this country's ranking. */
+  hreflang: string;
+  trackingCountry: TrackingCountry;
   offerSlugs: string[];
-  /** Country-specific outbound affiliate URLs, keyed by offer slug. */
-  affiliateOverrides?: Record<string, string>;
   heroAccent: string;
   intro: string;
   rankingNote: string;
@@ -20,71 +18,73 @@ export type Country = {
   faqs: { question: string; answer: string }[];
 };
 
-const REAL_SEX_CLUB_CANADA_LINK =
-  "https://t.crdtg3.com/358917/10277/0?po=6456&aff_sub5=SF_006OG000004lmDN";
-
-function countryFaqs(country: {
-  name: string;
-  demonym: string;
-  cities: string[];
-}): { question: string; answer: string }[] {
-  const cityList = country.cities.slice(0, 3).join(", ");
+function faqsFor(country: { name: string; cities: string[] }): { question: string; answer: string }[] {
+  const metro = country.cities.slice(0, 3).join(", ");
   return [
     {
-      question: `What is the best adult dating site in ${country.name}?`,
-      answer: `RealSexClub leads our ${country.name} ranking for casual chemistry. NaughtyCharm and CheekyCrush suit a flirtier dating vibe, and FuckFinder is strongest for people nearby. Start with the top-ranked room and compare before you upgrade.`,
+      question: `Which adult dating platforms do you link to for ${country.name}?`,
+      answer: `This page highlights a short list of independent affiliate offers—typically FuckFinder, RealSexClub, and SingleFlirt, with Fremdgehen69 featured on our Germany page. Pick one, sign up free, and use location filters after you join.`,
     },
     {
-      question: `Can I use these sites from ${country.name}?`,
-      answer: `Yes. Every platform ranked here accepts members from ${country.name}, with the strongest member density around ${cityList} and other large metro areas. You can filter by location after you join.`,
+      question: `Can I join from ${country.name}?`,
+      answer: `Yes, if you are 18 or older. Member activity is usually strongest around ${metro || "major cities"}, but these are online platforms—you browse and chat from wherever you are.`,
     },
     {
-      question: "Is registration free?",
+      question: "Is signup really free?",
       answer:
-        "Registration is free on most platforms ranked here. You can create a profile and browse before deciding. Premium plans typically unlock extra messaging, visibility, and filters.",
+        "The offers we link to are generally free to register. Optional paid upgrades may unlock more messaging or visibility; read each platform’s terms before you pay.",
     },
     {
-      question: "Are these sites 18+ only?",
+      question: "How does OffersMania make money?",
       answer:
-        "Yes. Every platform here is intended for adults aged 18 or older. Never send money, keep personal details private until you trust someone, and meet in a public place if you meet offline.",
+        "We earn affiliate commissions when you click out through our /go links. That does not change your price, but it does mean we are not a neutral lab test—compare options and use common sense online.",
     },
   ];
 }
 
 export const WORLDWIDE: Country = {
   code: "WW",
+  hreflang: "en",
   image: { src: "/images/dating/country-worldwide.jpg", alt: "Evening city street where members meet worldwide" },
   slug: "",
   path: "/",
   name: "Worldwide",
   demonym: "worldwide",
   cities: [],
-  offerSlugs: ["realsexclub", "naughtycharm", "cheekycrush", "dirtydating", "fuckfinder"],
-  heroAccent: "the same thing tonight",
+  trackingCountry: "worldwide",
+  offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
+  heroAccent: "adult chat without the performance",
   intro:
-    "Compare the best adult dating sites for discreet 18+ chat and casual connections. We rank worldwide platforms on chemistry, privacy, and how fast conversations actually start.",
-  rankingNote: "Worldwide adult platforms — tap through when you are ready.",
+    "OffersMania lists a small set of CrakRevenue affiliate offers for adults who want discreet chat and casual dating online. This homepage is the same for every visitor—pick a platform, tap through, and join free if you are 18+.",
+  rankingNote: "Worldwide shortlist — affiliate links via /go tracking.",
   seo: {
-    title: "Best Adult Dating Sites (2026)",
+    title: "Best Adult Dating Sites — Free Signup & Discreet Chat",
     description:
-      "Compare the best adult dating sites for discreet connections, casual chat, and 18+ chemistry. See worldwide rankings updated for 2026.",
-    keywords: ["best adult dating sites", "adult dating sites", "casual dating sites", "discreet dating", "18+ online dating", "adult chat"],
+      "Compare adult dating sites with free signup, private chat, and location filters. Worldwide shortlist from OffersMania — 18+ only.",
+    keywords: [
+      "best adult dating sites",
+      "adult dating sites",
+      "free online dating",
+      "casual dating sites",
+      "discreet dating",
+      "18+ online dating",
+    ],
   },
   faqs: [
     {
-      question: "What are the best adult dating sites in 2026?",
+      question: "What is OffersMania?",
       answer:
-        "Our rankings compare discreet adult dating sites for chat and casual chemistry worldwide. RealSexClub leads for direct intent; NaughtyCharm and CheekyCrush suit a flirty dating vibe; FuckFinder is strongest for local matches.",
+        "An 18+ comparison site. We do not run a dating app—we explain a few affiliate platforms, link through /go for tracking, and point you to country pages when you want geo-focused copy.",
     },
     {
-      question: "Are these sites for adults only?",
+      question: "Are these listings dating apps we operate?",
       answer:
-        "Yes. Every platform here is intended for people 18 years or older. Use real details, protect your privacy, and leave if something feels off.",
+        "No. Each button sends you to an independent advertiser. Read their privacy policy and community rules on their site before you share photos or personal data.",
     },
     {
-      question: "Can I join for free?",
+      question: "Why are there only a few names on the homepage?",
       answer:
-        "Most sites let you register and browse for free. Premium plans typically unlock extra messaging, visibility, and filters.",
+        "We keep the shortlist tight on purpose: FuckFinder, RealSexClub, and SingleFlirt for most visitors, plus dedicated blocks for ManFinder and Germany-only Fremdgehen69.",
     },
   ],
 };
@@ -92,128 +92,137 @@ export const WORLDWIDE: Country = {
 export const COUNTRIES: Country[] = [
   {
     code: "US",
-  image: { src: "/images/dating/country-usa.jpg", alt: "Times Square in New York City at night" },
+    hreflang: "en-US",
+    image: { src: "/images/dating/country-usa.jpg", alt: "Times Square in New York City at night" },
     slug: "usa",
     path: "/best-dating-sites-usa",
     name: "the USA",
     demonym: "US",
     cities: ["New York", "Los Angeles", "Chicago", "Houston", "Miami"],
-    offerSlugs: ["fuckfinder", "realsexclub", "naughtycharm", "cheekycrush", "dirtydating"],
+    trackingCountry: "usa",
+    offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
     heroAccent: "US nights",
     intro:
-      "We compare adult dating sites USA singles actually use — private chat, casual chemistry, and location filters after you join. FuckFinder leads for local matches across the United States.",
-    rankingNote: "Ranked for US members — local matches first.",
+      "Looking for adult dating sites that accept US members? We link to three general platforms we promote in the United States—location filters, private chat, and free signup.",
+    rankingNote: "US tracking links — FuckFinder is listed first on this page.",
     seo: {
-      title: "Best Adult Dating Sites in the USA (2026)",
+      title: "Best Adult Dating Sites in the USA",
       description:
-        "Compare adult dating sites USA singles use for private chat and casual chemistry. Rankings and quick picks — start comparing today.",
-      keywords: ["adult dating sites USA", "best dating sites USA", "US dating apps", "American singles dating", "casual dating USA"],
+        "Adult dating sites for US members: compare FuckFinder, RealSexClub, and SingleFlirt with free signup. 18+ affiliate picks from OffersMania.",
+      keywords: ["adult dating sites USA", "best dating sites USA", "US casual dating", "American singles dating"],
     },
-    faqs: countryFaqs({ name: "the USA", demonym: "US", cities: ["New York", "Los Angeles", "Chicago"] }),
+    faqs: faqsFor({ name: "the USA", cities: ["New York", "Los Angeles", "Chicago"] }),
   },
   {
     code: "CA",
-  image: { src: "/images/dating/country-canada.jpg", alt: "Toronto skyline with the CN Tower at sunset" },
+    hreflang: "en-CA",
+    image: { src: "/images/dating/country-canada.jpg", alt: "Toronto skyline with the CN Tower at sunset" },
     slug: "canada",
     path: "/best-dating-sites-canada",
     name: "Canada",
     demonym: "Canadian",
     cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"],
-    offerSlugs: ["realsexclub", "naughtycharm", "cheekycrush", "fuckfinder", "dirtydating"],
-    affiliateOverrides: { realsexclub: REAL_SEX_CLUB_CANADA_LINK },
+    trackingCountry: "canada",
+    offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
     heroAccent: "Canadian nights",
     intro:
-      "Compare adult dating sites Canadian singles use for discreet chat and casual matches — from Toronto and Vancouver to Montreal and Calgary. RealSexClub leads our Canada ranking.",
-    rankingNote: "Ranked for Canadian members — RealSexClub Canada campaign included.",
+      "Canadian adults can tap through the same three affiliate platforms we promote elsewhere—discreet signup, chat, and location tools after you register.",
+    rankingNote: "Canada page — RealSexClub sits in the middle of our trio here.",
     seo: {
-      title: "Best Adult Dating Sites in Canada (2026)",
+      title: "Best Adult Dating Sites in Canada",
       description:
-        "Compare adult dating sites Canada singles use for discreet chat and casual matches. See 2026 rankings for Canadian members and join free.",
-      keywords: ["adult dating sites Canada", "best dating sites Canada", "Canadian singles dating", "casual dating Canada", "adult chat Canada"],
+        "Compare adult dating sites for Canadian members. FuckFinder, RealSexClub, and SingleFlirt with free registration — 18+ only.",
+      keywords: ["adult dating sites Canada", "best dating sites Canada", "Canadian casual dating"],
     },
-    faqs: countryFaqs({ name: "Canada", demonym: "Canadian", cities: ["Toronto", "Vancouver", "Montreal"] }),
+    faqs: faqsFor({ name: "Canada", cities: ["Toronto", "Vancouver", "Montreal"] }),
   },
   {
     code: "GB",
-  image: { src: "/images/dating/country-uk.jpg", alt: "London and the River Thames" },
+    hreflang: "en-GB",
+    image: { src: "/images/dating/country-uk.jpg", alt: "London and the River Thames" },
     slug: "uk",
     path: "/best-dating-sites-uk",
     name: "the UK",
     demonym: "UK",
     cities: ["London", "Manchester", "Birmingham", "Glasgow", "Leeds"],
-    offerSlugs: ["naughtycharm", "realsexclub", "cheekycrush", "dirtydating", "fuckfinder"],
+    trackingCountry: "uk",
+    offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
     heroAccent: "UK nights",
     intro:
-      "Compare adult dating sites UK singles use for private chat and casual chemistry — strongest around London, Manchester, Birmingham, and Glasgow. NaughtyCharm leads for a flirty dating vibe.",
-    rankingNote: "Ranked for UK members — flirty dating first.",
+      "UK visitors get the same three-offer shortlist with tracking set to the United Kingdom—useful if you want copy that mentions British cities without hunting for a separate product.",
+    rankingNote: "UK members — chat-first SingleFlirt rounds out the list.",
     seo: {
-      title: "Best Adult Dating Sites in the UK (2026)",
+      title: "Best Adult Dating Sites in the UK",
       description:
-        "Compare adult dating sites UK singles use for discreet chat and casual connections. See 2026 rankings for UK members and join free.",
-      keywords: ["adult dating sites UK", "best dating sites UK", "UK dating apps", "British singles dating", "casual dating UK"],
+        "Adult dating comparison for UK members. Free signup links to FuckFinder, RealSexClub, and SingleFlirt — discreet 18+ chat.",
+      keywords: ["adult dating sites UK", "best dating sites UK", "British casual dating"],
     },
-    faqs: countryFaqs({ name: "the UK", demonym: "UK", cities: ["London", "Manchester", "Birmingham"] }),
+    faqs: faqsFor({ name: "the UK", cities: ["London", "Manchester", "Birmingham"] }),
   },
   {
     code: "AU",
-  image: { src: "/images/dating/country-australia.jpg", alt: "Sydney Harbour with the Opera House" },
+    hreflang: "en-AU",
+    image: { src: "/images/dating/country-australia.jpg", alt: "Sydney Harbour with the Opera House" },
     slug: "australia",
     path: "/best-dating-sites-australia",
     name: "Australia",
     demonym: "Australian",
     cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"],
-    offerSlugs: ["cheekycrush", "realsexclub", "naughtycharm", "fuckfinder", "dirtydating"],
+    trackingCountry: "australia",
+    // TODO: double-check Australia offer availability in CrakRevenue
+    offerSlugs: ["fuckfinder", "realsexclub", "singleflirt"],
     heroAccent: "Australian nights",
     intro:
-      "Compare adult dating sites Australian singles use for chat and casual chemistry — strongest around Sydney, Melbourne, Brisbane, and Perth. CheekyCrush leads for chat-first connections.",
-    rankingNote: "Ranked for Australian members — chat-first picks first.",
+      "Australian adults see the same promoted platforms as our other English country pages. Confirm geo and language settings inside each site after you join.",
+    rankingNote: "Australia tracking — verify advertiser geo rules in your dashboard.",
     seo: {
-      title: "Best Adult Dating Sites in Australia (2026)",
+      title: "Best Adult Dating Sites in Australia",
       description:
-        "Compare adult dating sites Australia singles use for discreet chat and casual connections. See 2026 rankings for Australian members and join free.",
-      keywords: ["adult dating sites Australia", "best dating sites Australia", "Australian singles dating", "casual dating Australia"],
+        "Compare adult dating affiliate offers for Australian members. FuckFinder, RealSexClub, and SingleFlirt — 18+ signup links.",
+      keywords: ["adult dating sites Australia", "best dating sites Australia", "Australian casual dating"],
     },
-    faqs: countryFaqs({ name: "Australia", demonym: "Australian", cities: ["Sydney", "Melbourne", "Brisbane"] }),
+    faqs: faqsFor({ name: "Australia", cities: ["Sydney", "Melbourne", "Brisbane"] }),
   },
   {
     code: "DE",
-  image: { src: "/images/dating/country-germany.jpg", alt: "Brandenburg Gate in Berlin" },
+    hreflang: "en-DE",
+    image: { src: "/images/dating/country-germany.jpg", alt: "Brandenburg Gate in Berlin" },
     slug: "germany",
     path: "/best-dating-sites-germany",
     name: "Germany",
     demonym: "German",
     cities: ["Berlin", "Munich", "Hamburg", "Cologne", "Frankfurt"],
-    offerSlugs: ["realsexclub", "dirtydating", "naughtycharm", "cheekycrush", "fuckfinder"],
+    trackingCountry: "germany",
+    offerSlugs: ["fremdgehen69", "fuckfinder", "realsexclub"],
     heroAccent: "Germany",
     intro:
-      "Compare adult dating sites Germany with active members in Berlin, Munich, Hamburg, and beyond — discreet signup, fast chat, and direct intent in English-friendly rooms.",
-    rankingNote: "Ranked for German members — direct intent first.",
+      "Germany is the only country where we lead with Fremdgehen69, a German-focused affiliate offer, followed by FuckFinder and RealSexClub for broader adult dating.",
+    rankingNote: "Germany — Fremdgehen69 first; ManFinder block below the main list.",
     seo: {
-      title: "Best Adult Dating Sites in Germany (2026)",
+      title: "Best Adult Dating Sites in Germany",
       description:
-        "Compare adult dating sites Germany with active members for chat and casual connections. See 2026 rankings and pick a platform.",
-      keywords: ["adult dating sites Germany", "dating sites Germany", "German singles dating", "casual dating Germany"],
+        "Adult dating in Germany: Fremdgehen69 plus FuckFinder and RealSexClub. English-language guide with German tracking links — 18+.",
+      keywords: ["adult dating sites Germany", "dating sites Germany", "German casual dating", "Fremdgehen69"],
     },
     faqs: [
       {
-        question: "Can I use these sites from Germany?",
+        question: "Why is Fremdgehen69 first on the Germany page?",
         answer:
-          "Yes. These are worldwide adult platforms with active German members. Member density is strongest in Berlin, Munich, Hamburg, and other larger cities.",
+          "It is the only offer in our catalog limited to Germany in tracking data. We still list general platforms underneath for adults who want a wider pool.",
       },
       {
-        question: "Are they available in German?",
+        question: "Do I need to speak German?",
         answer:
-          "Interfaces vary by platform. Most let you browse and filter by location regardless of interface language. Start with RealSexClub or NaughtyCharm.",
+          "Interfaces vary. Many members use English; you can usually filter by city. Read each site’s language options after signup.",
       },
       {
-        question: "Is it free to join?",
+        question: "Is signup free?",
         answer:
-          "Registration is usually free. Premium features such as extra messaging and profile boosts may require a paid plan.",
+          "Registration is typically free; paid features are optional. Never send money to someone you only met online.",
       },
       {
-        question: "Are these sites 18+ only?",
-        answer:
-          "Yes. Every platform here is intended for adults aged 18 or older. Never send money and meet in a public place if you meet offline.",
+        question: "Are these offers 18+ only?",
+        answer: "Yes. Leave immediately if a profile looks underage or asks for payment upfront.",
       },
     ],
   },

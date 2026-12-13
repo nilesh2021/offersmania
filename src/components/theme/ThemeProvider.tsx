@@ -39,6 +39,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
       const initial: Theme = stored === "dark" ? "dark" : "light";
       applyTheme(initial);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydrate from localStorage
       setThemeState(initial);
     } catch {
       applyTheme("light");

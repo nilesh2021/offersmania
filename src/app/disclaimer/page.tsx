@@ -34,13 +34,15 @@ export default function Disclaimer() {
       </p>
       <h2>Affiliate relationships</h2>
       <p>
-        Some links are sponsored or affiliate links, including country-specific affiliate destinations. We may be paid
-        if you register or purchase after clicking. This helps fund the site and does not change the price you pay.
+        Outbound links route through <code>/go</code> on OffersMania so we can append CrakRevenue sub-IDs (for example
+        aff_sub2=offersmania, aff_sub3 country, aff_sub4 placement). We may earn a commission if you register on the
+        advertiser after clicking. That does not change the price you pay on their site.
       </p>
-      <h2>Rankings by country</h2>
+      <h2>Homepage vs country pages</h2>
       <p>
-        Rankings are personalized by detected or selected country and ordered editorially for that market. Member
-        density is usually strongest in larger cities; results vary by location, profile, and platform.
+        The homepage shows the same worldwide shortlist for every visitor. Country URLs use different copy and tracking
+        country parameters but link to the same small catalog of affiliate offers unless noted (for example
+        Germany-only Fremdgehen69).
       </p>
     </LegalLayout>
   );
